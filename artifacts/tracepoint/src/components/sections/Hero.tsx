@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-background">
+    <section id="hero" className="relative min-h-[85vh] flex items-center pt-28 pb-16 overflow-hidden bg-background">
       {/* Subtle background texture */}
       <div className="absolute inset-0 opacity-[0.03]" style={{
         backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 40px, currentColor 40px, currentColor 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, currentColor 40px, currentColor 41px)`
@@ -18,7 +18,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-sm font-medium text-primary uppercase tracking-widest mb-6"
           >
-            Hyderabad, India — Est. 2025
+            Hyderabad, India · Independent intelligence services
           </motion.p>
 
           <motion.h1
@@ -27,7 +27,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold text-foreground leading-tight mb-6"
           >
-            Private Investigation &amp; Corporate Intelligence
+            Cyber Investigations &amp; Corporate Intelligence
           </motion.h1>
 
           <motion.p
@@ -36,9 +36,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10"
           >
-            We help legal teams, corporations, and private clients in India make
-            confident decisions through verified facts, lawful surveillance, and
-            documented intelligence.
+            Practical, evidence-led support for cyber fraud, digital risk, business verification and authorized investigations. For individuals, businesses and legal teams across India.
           </motion.p>
 
           <motion.div
@@ -55,7 +53,7 @@ export default function Hero() {
               <ArrowRight size={18} />
             </a>
             <a
-              href="#services"
+              href="/services"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border text-foreground font-semibold rounded hover:bg-white/5 transition-colors"
             >
               View Services
@@ -66,11 +64,12 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-16 pt-10 border-t border-border/50 grid grid-cols-3 gap-8 max-w-lg"
+            className="mt-16 pt-10 border-t border-border/50 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl"
           >
             {[
-              { value: "500+", label: "Cases handled" },
-              { value: "24/7", label: "Client access" },
+              { value: "Evidence", label: "Source-backed findings" },
+              { value: "Scope", label: "Agreed before work starts" },
+              { value: "Privacy", label: "Minimum necessary data" },
             ].map((stat, i) => (
               <div key={i}>
                 <div className="text-2xl font-serif font-bold text-foreground">{stat.value}</div>

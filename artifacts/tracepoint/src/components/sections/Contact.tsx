@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Mail, Phone, Clock, CheckCircle2 } from "lucide-react";
+import { MapPin, Mail, Clock, CheckCircle2 } from "lucide-react";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -64,29 +64,22 @@ export default function Contact() {
             {/* Contact Info */}
             <div className="md:col-span-2 bg-black/40 p-10 flex flex-col justify-between">
               <div>
-                <h3 className="text-2xl font-serif font-bold text-foreground mb-2">Secure Channel</h3>
-                <p className="text-sm text-muted-foreground mb-8">All communications are strictly confidential and protected by non-disclosure protocols from first contact.</p>
+                <h3 className="text-2xl font-serif font-bold text-foreground mb-2">Request a Consultation</h3>
+                <p className="text-sm text-muted-foreground mb-8">Share only a brief, non-sensitive summary. We will agree a suitable channel before requesting any confidential evidence.</p>
                 
                 <div className="space-y-6">
                   <div className="flex items-start gap-4">
                     <MapPin className="text-primary mt-1" size={20} />
                     <div>
-                      <h4 className="text-sm font-semibold text-foreground">Headquarters</h4>
-                      <p className="text-sm text-muted-foreground mt-1">Financial District, Nanakramguda<br/>Hyderabad, Telangana 500032</p>
+                      <h4 className="text-sm font-semibold text-foreground">Based in</h4>
+                      <p className="text-sm text-muted-foreground mt-1">Hyderabad, Telangana, India</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <Mail className="text-primary" size={20} />
                     <div>
-                      <h4 className="text-sm font-semibold text-foreground">Email</h4>
-                      <p className="text-sm text-muted-foreground mt-1">contact@tracepointintel.com</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <Phone className="text-primary" size={20} />
-                    <div>
-                      <h4 className="text-sm font-semibold text-foreground">Priority Line</h4>
-                      <p className="text-sm text-muted-foreground mt-1">+91 40 XXXX XXXX</p>
+                      <h4 className="text-sm font-semibold text-foreground">Online enquiries</h4>
+                      <p className="text-sm text-muted-foreground mt-1">Use the form to discuss an engagement.</p>
                     </div>
                   </div>
                 </div>
@@ -94,7 +87,7 @@ export default function Contact() {
 
               <div className="mt-12 flex items-center gap-3 p-4 bg-primary/10 border border-primary/20 rounded-lg">
                 <Clock className="text-primary" size={20} />
-                <span className="text-sm font-medium text-foreground">Available 24/7 for urgent matters</span>
+                <span className="text-sm font-medium text-foreground">Financial fraud emergency: call 1930 first</span>
               </div>
             </div>
 
@@ -111,7 +104,7 @@ export default function Contact() {
                   </div>
                   <h3 className="text-2xl font-serif font-bold text-foreground">Message Received</h3>
                   <p className="text-muted-foreground max-w-sm">
-                    Your inquiry has been securely transmitted. A senior investigator will contact you within 2 hours.
+                    Your enquiry has been received. We will review the information and respond using the contact details you provided.
                   </p>
                 </motion.div>
               ) : (
@@ -144,15 +137,15 @@ export default function Contact() {
                       <option value="" className="bg-card text-muted-foreground">Select area of concern...</option>
                       <option value="corporate" className="bg-card">Corporate Due Diligence / Fraud</option>
                       <option value="cyber" className="bg-card">Cyber Investigation / Forensics</option>
-                      <option value="private" className="bg-card">Private / Matrimonial Investigation</option>
-                      <option value="asset" className="bg-card">Asset Tracing</option>
+                      <option value="private" className="bg-card">Other authorized investigation</option>
+                      <option value="asset" className="bg-card">Business or asset verification</option>
                       <option value="other" className="bg-card">Other</option>
                     </select>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground/80">Confidential Message</label>
-                    <textarea name="message" rows={4} maxLength={5000} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Provide brief details. Do not include highly sensitive personal data in this initial form."></textarea>
+                    <label className="text-sm font-medium text-foreground/80">Brief enquiry (avoid sensitive evidence)</label>
+                    <textarea name="message" rows={4} maxLength={5000} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Briefly describe your requirements. Do not include passwords, OTPs, financial account details or confidential files."></textarea>
                   </div>
 
                   <div className="hidden" aria-hidden="true">
@@ -160,14 +153,12 @@ export default function Contact() {
                     <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                   </div>
 
+                  <p className="text-xs text-muted-foreground">We use the contact details and enquiry you submit to review and respond to your request. Please do not send sensitive evidence in this form. For recent financial fraud, contact your bank and 1930 first.</p>
                   {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
                   <div className="flex flex-col sm:flex-row gap-4 pt-4">
                     <button disabled={isSubmitting} type="submit" className="flex-1 bg-primary text-primary-foreground font-semibold px-6 py-3 rounded hover:bg-primary/90 transition-colors disabled:cursor-not-allowed disabled:opacity-70">
                       {isSubmitting ? "Sending…" : "Request Consultation"}
-                    </button>
-                    <button type="button" className="flex-1 bg-transparent border border-border text-foreground font-semibold px-6 py-3 rounded hover:bg-white/5 transition-colors">
-                      Schedule Discussion
                     </button>
                   </div>
                 </form>

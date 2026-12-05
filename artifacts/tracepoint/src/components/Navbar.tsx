@@ -6,7 +6,7 @@ import { useTheme } from "@/hooks/useTheme";
 const navLinks = [
   { name: "Cyber Fraud Help", href: "/#cyber-fraud-help", highlight: true },
   { name: "Services", href: "/services" },
-  { name: "Case Studies", href: "/case-studies" },
+  { name: "Examples", href: "/case-studies" },
   { name: "Process", href: "/process" },
   { name: "About", href: "/#about" },
 ];
@@ -119,6 +119,8 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileMenuOpen}
             className="text-foreground p-2"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}

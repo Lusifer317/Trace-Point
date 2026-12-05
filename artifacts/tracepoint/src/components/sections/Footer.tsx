@@ -1,5 +1,5 @@
 import React from "react";
-import { Shield, Mail, MapPin, Phone } from "lucide-react";
+import { Shield, Mail, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -12,11 +12,11 @@ export default function Footer() {
               Trace<span className="text-primary">Point</span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
-              Elite corporate investigations and digital forensics. Where Fortune 500 legal teams turn for precise, discreet, and irreversible truth.
+              Cyber investigations, corporate intelligence and digital risk research for individuals and organizations in India.
             </p>
             <div className="flex items-center gap-3 pt-2 text-muted-foreground">
               <Shield size={18} className="text-primary" />
-              <span className="text-sm font-medium">Licensed & Certified</span>
+              <span className="text-sm font-medium">Evidence-led and scope-based</span>
             </div>
           </div>
 
@@ -24,11 +24,11 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-serif font-semibold text-foreground tracking-wide uppercase text-sm">Services</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Corporate Intelligence</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Due Diligence</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Cyber Forensics</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Private Investigation</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Asset Tracing</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Corporate Intelligence</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Due Diligence</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Cyber Forensics</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Private Investigation</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Asset Tracing</a></li>
             </ul>
           </div>
 
@@ -36,11 +36,11 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-serif font-semibold text-foreground tracking-wide uppercase text-sm">Industries</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Legal Firms</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Financial Services</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Insurance</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Technology</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary text-sm transition-colors">Healthcare</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Legal Firms</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Financial Services</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Insurance</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Technology</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Healthcare</a></li>
             </ul>
           </div>
 
@@ -50,15 +50,11 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-sm text-muted-foreground">
                 <MapPin size={18} className="text-primary shrink-0 mt-0.5" />
-                <span>Financial District, Nanakramguda<br />Hyderabad, Telangana 500032</span>
-              </li>
-              <li className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Phone size={18} className="text-primary shrink-0" />
-                <span>+91 40 XXXX XXXX (24/7)</span>
+                <span>Hyderabad, Telangana, India</span>
               </li>
               <li className="flex items-center gap-3 text-sm text-muted-foreground">
                 <Mail size={18} className="text-primary shrink-0" />
-                <span>contact@tracepointintel.com</span>
+                <a href="/#contact" className="hover:text-primary">Request a consultation</a>
               </li>
             </ul>
           </div>
@@ -70,13 +66,9 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} TracePoint Intelligence. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground/50 italic text-center md:text-left">
-            "All investigations conducted with strict legal compliance under Indian law."
+            "Engagements subject to authorization, scope and applicable law."
           </p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-xs text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="text-xs text-muted-foreground hover:text-primary transition-colors">Terms of Service</a>
-            <a href="#" className="text-xs text-muted-foreground hover:text-primary transition-colors">Confidentiality Statement</a>
-          </div>
+          <a href="/process" className="text-xs text-muted-foreground hover:text-primary">Our process</a>
         </div>
       </div>
     </footer>
