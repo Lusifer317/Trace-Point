@@ -10,56 +10,56 @@ const scenarios = [
     icon: <Wallet size={26} />,
     trigger: "I transferred money to someone and got cheated",
     problem: "UPI fraud, fake customer care calls, OTP theft, KYC scams, screen-share tricks — you've been manipulated into sending money.",
-    action: "We trace the payment trail, file a complaint with the National Cybercrime Portal, and request an urgent bank freeze before the money moves further.",
+    action: "We can organize your transaction evidence and help prepare information for your bank and the official cybercrime portal. Recovery is not guaranteed.",
     urgent: true,
   },
   {
     icon: <HeartCrack size={26} />,
     trigger: "Someone is threatening to share my photos or videos",
     problem: "You were befriended online, tricked into an intimate video call, and now being extorted. Or someone is misusing old photos.",
-    action: "Do not pay. We identify and locate the perpetrator, help you file an FIR, and guide you on getting the content taken down legally.",
+    action: "Preserve messages, avoid further engagement and report threats to the police and platform. We can help organize evidence and explain available reporting options.",
     urgent: true,
   },
   {
     icon: <TrendingDown size={26} />,
     trigger: "I put money into a trading app and now I can't withdraw",
     problem: "Fake stock or crypto platforms that show 'profits' on a custom app — then disappear or demand more money when you try to withdraw.",
-    action: "We trace domain registrations, payment gateways, and operators behind the platform and package everything needed for a police complaint and possible ED referral.",
+    action: "We can review public platform and domain indicators, organize records you provide and prepare a factual summary for official reporting.",
     urgent: false,
   },
   {
     icon: <MessageCircleWarning size={26} />,
     trigger: "Someone is harassing or stalking me online",
     problem: "Threatening messages, repeated abusive calls, someone monitoring your activity, or a coordinated abuse campaign on social media.",
-    action: "We document the evidence properly, identify anonymous accounts, and support you in filing under the IT Act and IPC sections covering cyber harassment and stalking.",
+    action: "We can help preserve relevant evidence and prepare a factual timeline for the platform, police or your legal adviser.",
     urgent: false,
   },
   {
     icon: <Globe size={26} />,
     trigger: "Someone made a fake profile using my name or photos",
     problem: "A fake account is impersonating you, contacting your friends, family, or colleagues — or being used to run scams in your name.",
-    action: "We identify who created the account, support the takedown process across platforms, and help file a police complaint if identity theft is involved.",
+    action: "We can document impersonation indicators and assist with evidence for platform reporting and official complaints.",
     urgent: false,
   },
   {
     icon: <PhoneOff size={26} />,
     trigger: "I was cheated by a fake job or romantic profile",
     problem: "You paid a 'registration fee' for a job that doesn't exist, or someone you trusted online asked for money and then disappeared.",
-    action: "We investigate the operators behind fake job portals or romance scam networks, and compile evidence for an FIR that actually goes somewhere.",
+    action: "We can review public scam indicators and organize your communications and transactions for a complaint.",
     urgent: false,
   },
   {
     icon: <CreditCard size={26} />,
     trigger: "My bank account or card was used without my knowledge",
     problem: "Unauthorised transactions on your account — card cloning, SIM swap fraud, or someone got access to your net banking.",
-    action: "We work with you to document the fraud trail, file timely complaints with your bank and cybercrime cell, and support your chargeback or recovery claim.",
+    action: "Contact your bank and 1930 immediately. We can help organize transaction records and evidence for reporting; chargeback and recovery decisions rest with authorized institutions.",
     urgent: true,
   },
   {
     icon: <Globe size={26} />,
     trigger: "I sent money abroad and realised it was a scam",
     problem: "International wire transfer fraud, fake overseas job placements, or a business partner who turned out to be fraudulent.",
-    action: "We trace cross-border payment routes, file complaints with relevant agencies, and coordinate with our partner investigators in other jurisdictions where applicable.",
+    action: "We can review your available transaction records and public business information and help prepare a summary for relevant authorities.",
     urgent: false,
   },
 ];
@@ -82,7 +82,7 @@ export default function CyberFraudHelp() {
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
             Online fraud is more common than most people admit — and the shame of it stops many victims
-            from getting help. We've handled hundreds of cases. There is no judgment here.
+            from getting help. You can ask for guidance without judgment.
           </p>
         </div>
 
@@ -90,9 +90,8 @@ export default function CyberFraudHelp() {
         <div className="flex items-start gap-3 p-4 bg-destructive/10 border border-destructive/20 rounded-lg mb-12 max-w-2xl">
           <Phone size={18} className="text-destructive mt-0.5 shrink-0" />
           <p className="text-sm text-foreground">
-            <span className="font-semibold">If you lost money in the last 24–48 hours:</span>{" "}
-            contact us immediately. There is a short window to freeze beneficiary accounts
-            before funds are transferred again. Time is critical.
+            <span className="font-semibold">If you have just lost money to fraud:</span>{" "}
+            contact your bank immediately, call <a className="underline font-semibold" href="tel:1930">1930</a> and report at <a className="underline" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>. Do not wait for a private consultation. Only authorized institutions can freeze funds.
           </p>
         </div>
 
@@ -109,6 +108,7 @@ export default function CyberFraudHelp() {
             >
               <button
                 onClick={() => setExpanded(expanded === i ? null : i)}
+                aria-expanded={expanded === i}
                 className="w-full text-left p-6 flex items-start gap-4 hover:bg-white/[0.02] transition-colors"
               >
                 <div className={`w-11 h-11 rounded flex items-center justify-center shrink-0 mt-0.5 ${
@@ -180,7 +180,7 @@ export default function CyberFraudHelp() {
             >
               Talk to Us — It's Free
             </a>
-            <p className="text-xs text-muted-foreground text-center">Available 24/7 for urgent cases</p>
+            <p className="text-xs text-muted-foreground text-center">For emergencies, contact the relevant authorities first</p>
           </div>
         </div>
 

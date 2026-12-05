@@ -1,46 +1,46 @@
 import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Building2, UserCheck, Wallet, HeartCrack, ArrowRight } from "lucide-react";
+import { Building2, ShieldCheck, Wallet, Search, ArrowRight } from "lucide-react";
 
 const highlights = [
   {
     icon: <Building2 size={22} />,
-    title: "Corporate Intelligence",
-    desc: "Due diligence, vendor verification, executive background checks, and fraud investigations for businesses.",
+    title: "BusinessVerify",
+    desc: "Source-backed company and vendor verification for informed business decisions.",
     href: "/services",
   },
   {
-    icon: <UserCheck size={22} />,
-    title: "Private Investigation",
-    desc: "Matrimonial checks, missing persons, asset tracing, and surveillance for individuals.",
+    icon: <Search size={22} />,
+    title: "ScamCheck",
+    desc: "Analyst-reviewed risk assessment of suspicious websites, investment platforms and job offers.",
     href: "/services",
   },
   {
     icon: <Wallet size={22} />,
-    title: "Online Money Recovery",
-    desc: "UPI fraud, banking scams, investment platform fraud — we trace payments and support recovery.",
+    title: "Cyber Fraud Assistance",
+    desc: "Evidence organization, incident timelines and guidance for official reporting. No recovery guarantees.",
     href: "/services",
   },
   {
-    icon: <HeartCrack size={22} />,
-    title: "Blackmail & Sextortion",
-    desc: "If someone is threatening to share your photos or videos — do not pay. We can help.",
+    icon: <ShieldCheck size={22} />,
+    title: "TracePoint Watch",
+    desc: "Discuss scoped brand impersonation, domain exposure and external digital risk monitoring.",
     href: "/services",
   },
 ];
 
 export default function ServicesTeaser() {
   return (
-    <section className="py-20 bg-secondary border-y border-border">
+    <section id="services" className="py-20 bg-secondary border-y border-border">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-2">
-              What we handle
+              Intelligence services for your next decision
             </h2>
             <p className="text-muted-foreground">
-              From corporate fraud to individual cyber crime — a brief look at our areas of work.
+              Choose a service to discuss a clear scope, timeline and fee before work begins.
             </p>
           </div>
           <Link

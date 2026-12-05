@@ -3,42 +3,10 @@ import { motion } from "framer-motion";
 
 export default function CaseStudies() {
   const cases = [
-    {
-      cat: "Corporate Fraud",
-      title: "Internal Financial Misconduct",
-      desc: "Recovered deleted communications and traced offshore accounts to prove embezzlement by a regional director.",
-      outcome: "₹4.2 Cr recovered. Prosecution successful."
-    },
-    {
-      cat: "Due Diligence",
-      title: "High-Risk Supplier Engagement",
-      desc: "Uncovered undisclosed political affiliations and prior bankruptcies of a key vendor before a major contract signing.",
-      outcome: "Contract aborted. Risk averted."
-    },
-    {
-      cat: "Online Money Recovery",
-      title: "UPI Impersonation Fraud",
-      desc: "A Hyderabad-based retailer received a call from someone posing as a bank official asking to 'reverse an erroneous credit.' They were guided into approving a screen share and transferring ₹11.8 Lakhs. We traced the beneficiary chain across three mule accounts, filed a complaint with the National Cybercrime Portal, and coordinated a bank freeze request within 36 hours.",
-      outcome: "₹9.4 Lakhs frozen and recovered. FIR filed."
-    },
-    {
-      cat: "Sextortion",
-      title: "WhatsApp Honey Trap",
-      desc: "A mid-level executive was befriended on Instagram by a profile that quickly moved the conversation to WhatsApp, recorded an intimate video call, and demanded ₹3 Lakhs with threats to forward the recording to his employer and family. We identified the perpetrator's digital footprint, advised against payment, helped draft a legal response, and supported an FIR that led to the suspect's arrest in another state.",
-      outcome: "Perpetrator arrested. Harassment stopped."
-    },
-    {
-      cat: "Investment Scam",
-      title: "Fake Trading Platform",
-      desc: "A client invested ₹18 Lakhs into a platform promoted via a WhatsApp group that showed consistent 'returns' on a custom app. When she attempted withdrawal, the platform disappeared. We traced the domain registrations, payment gateways, and call centre SIM cards to operators in Rajasthan, and compiled a comprehensive FIR dossier.",
-      outcome: "FIR filed. Case referred to ED for asset recovery."
-    },
-    {
-      cat: "Cyber Forensics",
-      title: "Insider Data Exfiltration",
-      desc: "Analyzed server logs to identify a departing engineer transferring proprietary algorithms to a personal cloud storage account over a period of three weeks.",
-      outcome: "Perpetrator identified. IP secured. Employment terminated for cause."
-    },
+    { cat: "Cyber Fraud", title: "Suspicious investment platform", desc: "A customer wants to assess a trading platform before depositing funds. Public domain records, regulatory information and visible scam indicators are reviewed.", outcome: "Risk indicators, source references and practical next steps." },
+    { cat: "Corporate Intelligence", title: "New vendor verification", desc: "A business needs an independent review of a prospective vendor using accessible corporate records, business websites and documented public information.", outcome: "A source-backed vendor risk report with verification gaps." },
+    { cat: "Email Security", title: "Suspected invoice impersonation", desc: "A finance team receives a suspicious payment instruction. Authorized email headers, sender domains and available logs are examined.", outcome: "An evidence summary and recommended containment actions." },
+    { cat: "Digital Risk", title: "Brand impersonation", desc: "A business discovers a website that appears to copy its brand. Public infrastructure and content indicators are reviewed and documented.", outcome: "An evidence package to support platform or registrar reporting." },
   ];
 
   return (
@@ -46,10 +14,9 @@ export default function CaseStudies() {
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">Case Studies</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">Illustrative Scenarios</h2>
             <p className="text-muted-foreground">
-              De-identified summaries of recent cases. All names, dates, and identifying details
-              have been removed or altered to protect client confidentiality.
+              These hypothetical examples demonstrate the types of work we can scope. They are not completed client engagements or promises of results.
             </p>
           </div>
         </div>
@@ -77,7 +44,7 @@ export default function CaseStudies() {
                 <div className="p-4 bg-secondary rounded flex items-start gap-3 border border-white/5">
                   <div className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                   <p className="text-sm font-medium text-foreground">
-                    <span className="text-muted-foreground font-normal">Outcome: </span>
+                    <span className="text-muted-foreground font-normal">Typical deliverable: </span>
                     {c.outcome}
                   </p>
                 </div>
