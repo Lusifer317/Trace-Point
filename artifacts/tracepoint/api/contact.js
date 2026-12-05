@@ -25,6 +25,17 @@ export default async function handler(req, res) {
     return sendJson(res, 405, { error: "Method not allowed" });
   }
 
+  const contentType = String(req.headers?.["content-type"] ?? "").split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") return sendJson(res, 415, { error: "Use application/json." });
+  const contentLength = Number(req.headers?.["content-length"] ?? 0);
+  if (contentLength > 32768) return sendJson(res, 413, { error: "Request is too large." });
+  const origin = req.headers?.origin;
+  if (origin) {
+    try {
+      if (new URL(origin).host !== req.headers.host) return sendJson(res, 403, { error: "Cross-origin submission is not allowed." });
+    } catch { return sendJson(res, 403, { error: "Invalid request origin." }); }
+  }
+
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceRoleKey) {
@@ -39,6 +50,7 @@ export default async function handler(req, res) {
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       return sendJson(res, 400, { error: "Invalid request." });
     }
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > 32768) return sendJson(res, 413, { error: "Request is too large." });
     const fullName = asText(body.fullName, 120);
     const company = asText(body.company, 160);
     const email = asText(body.email, 254).toLowerCase();
@@ -56,6 +68,7 @@ export default async function handler(req, res) {
 
     const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/contact_submissions`, {
       method: "POST",
+      signal: AbortSignal.timeout(12000),
       headers: {
         apikey: serviceRoleKey,
         Authorization: `Bearer ${serviceRoleKey}`,
@@ -80,8 +93,8 @@ export default async function handler(req, res) {
     }
 
     return sendJson(res, 201, { ok: true });
-  } catch (error) {
-    console.error("Contact submission failed", error);
-    return sendJson(res, 400, { error: "Invalid request." });
+  } catch {
+    console.error("Contact submission failed");
+    return sendJson(res, 503, { error: "Unable to confirm your request. Please try again." });
   }
 }

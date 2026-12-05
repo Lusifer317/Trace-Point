@@ -27,8 +27,8 @@ export default function Footer() {
               <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Corporate Intelligence</a></li>
               <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Due Diligence</a></li>
               <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Cyber Forensics</a></li>
-              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Private Investigation</a></li>
-              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Asset Tracing</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Authorized verification</a></li>
+              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Business verification</a></li>
             </ul>
           </div>
 
@@ -36,11 +36,11 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-serif font-semibold text-foreground tracking-wide uppercase text-sm">Industries</h4>
             <ul className="space-y-2">
-              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Legal Firms</a></li>
-              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Financial Services</a></li>
-              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Insurance</a></li>
-              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Technology</a></li>
-              <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Healthcare</a></li>
+              <li><a href="/industries" className="text-muted-foreground hover:text-primary text-sm transition-colors">Legal Firms</a></li>
+              <li><a href="/industries" className="text-muted-foreground hover:text-primary text-sm transition-colors">Financial Services</a></li>
+              <li><a href="/industries" className="text-muted-foreground hover:text-primary text-sm transition-colors">Insurance</a></li>
+              <li><a href="/industries" className="text-muted-foreground hover:text-primary text-sm transition-colors">Technology</a></li>
+              <li><a href="/industries" className="text-muted-foreground hover:text-primary text-sm transition-colors">Healthcare</a></li>
             </ul>
           </div>
 
@@ -68,7 +68,7 @@ export default function Footer() {
           <p className="text-xs text-muted-foreground/50 italic text-center md:text-left">
             "Engagements subject to authorization, scope and applicable law."
           </p>
-          <a href="/process" className="text-xs text-muted-foreground hover:text-primary">Our process</a>
+          <div className="flex flex-wrap gap-4"><a href="/process" className="text-xs text-muted-foreground hover:text-primary">Our process</a><a href="/privacy" className="text-xs text-muted-foreground hover:text-primary">Privacy notice</a></div>
         </div>
       </div>
     </footer>

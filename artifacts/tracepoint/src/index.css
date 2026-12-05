@@ -326,3 +326,7 @@
     inset: -1px;
   }
 }
+/* Keep anchored content clear of the fixed header; respect motion preferences. */
+[id] { scroll-margin-top: 6rem; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

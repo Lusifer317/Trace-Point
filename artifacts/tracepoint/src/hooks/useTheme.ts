@@ -1,35 +1,13 @@
 import { useState, useEffect } from "react";
-
+type Theme = "light" | "dark";
 export function useTheme() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
-
+  const [theme,setTheme] = useState<Theme>(() => {
+    try { const saved = localStorage.getItem("tracepoint-theme"); if(saved === "light" || saved === "dark") return saved; } catch {}
+    return "dark";
+  });
   useEffect(() => {
-    const isDark = document.documentElement.classList.contains("dark");
-    setTheme(isDark ? "dark" : "light");
-
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.attributeName === "class") {
-          const isDark = document.documentElement.classList.contains("dark");
-          setTheme(isDark ? "dark" : "light");
-        }
-      });
-    });
-
-    observer.observe(document.documentElement, { attributes: true });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const toggleTheme = () => {
-    if (theme === "dark") {
-      document.documentElement.classList.remove("dark");
-      setTheme("light");
-    } else {
-      document.documentElement.classList.add("dark");
-      setTheme("dark");
-    }
-  };
-
-  return { theme, toggleTheme };
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try { localStorage.setItem("tracepoint-theme", theme); } catch {}
+  },[theme]);
+  return {theme,toggleTheme:()=>setTheme(current=>current==="dark"?"light":"dark")};
 }
