@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { services, type Category } from "@/data/servicesData";
 import ServiceStoryModal from "@/components/ServiceStoryModal";
@@ -8,6 +8,10 @@ export default function Services() {
   const [activeTab, setActiveTab] = useState<Category | "All">("All");
   const [selectedService, setSelectedService] = useState<ServiceData | null>(null);
 
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("service");
+    if (id) setSelectedService(services.find(service => service.id === id) ?? null);
+  }, []);
   const tabs: (Category | "All")[] = ["All", "Corporate", "Private", "Cyber", "Cyber Fraud"];
   const filteredServices = activeTab === "All" ? services : services.filter(s => s.category === activeTab);
 
@@ -40,6 +44,7 @@ export default function Services() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
+              aria-pressed={activeTab === tab}
               className={`px-5 py-2 rounded text-sm font-medium transition-all border ${
                 activeTab === tab
                   ? "bg-primary text-primary-foreground border-primary"
@@ -76,7 +81,7 @@ export default function Services() {
 
                 <div className="mt-5 flex items-center justify-between">
                   <span className="text-xs font-medium text-muted-foreground">{service.category}</span>
-                  <span className="text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                  <span className="text-xs font-medium text-primary transition-opacity flex items-center gap-1">
                     See how we help →
                   </span>
                 </div>
@@ -88,7 +93,7 @@ export default function Services() {
 
       <ServiceStoryModal
         service={selectedService}
-        onClose={() => setSelectedService(null)}
+        onClose={() => { setSelectedService(null); if(window.location.search) window.history.replaceState(null,"",window.location.pathname + window.location.hash); }}
       />
     </section>
   );

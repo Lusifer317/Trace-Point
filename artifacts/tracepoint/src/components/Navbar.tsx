@@ -36,7 +36,8 @@ export default function Navbar() {
         window.location.href = href;
       } else {
         const id = href.replace("/#", "");
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        window.history.replaceState(null, "", href);
       }
     }
   };
@@ -56,7 +57,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) =>
             link.href.startsWith("/#") ? (
               <a
@@ -109,7 +110,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <div className="flex md:hidden items-center gap-4">
+        <div className="flex lg:hidden items-center gap-4">
           <button
             onClick={toggleTheme}
             className="text-foreground/60 hover:text-foreground transition-colors p-2"
@@ -121,6 +122,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
             className="text-foreground p-2"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -130,7 +132,7 @@ export default function Navbar() {
 
       {/* Mobile Nav */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6 shadow-xl flex flex-col gap-2">
+        <div id="mobile-navigation" className="lg:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6 shadow-xl flex flex-col gap-2 max-h-[80dvh] overflow-y-auto">
           {navLinks.map((link) => (
             <a
               key={link.name}

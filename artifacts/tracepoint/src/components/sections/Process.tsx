@@ -6,10 +6,10 @@ export default function Process() {
   const steps = [
     { num: "01", title: "Initial Consultation", desc: "Confidential briefing to understand objectives.", icon: <MessageSquare size={20} /> },
     { num: "02", title: "Risk Assessment", desc: "Evaluating scope, legality, and resources.", icon: <ShieldAlert size={20} /> },
-    { num: "03", title: "Evidence Collection", desc: "Field operations and digital extraction.", icon: <Database size={20} /> },
+    { num: "03", title: "Evidence Collection", desc: "Authorized collection and preservation of relevant records.", icon: <Database size={20} /> },
     { num: "04", title: "Analysis & Verification", desc: "Cross-referencing data points.", icon: <CheckCircle size={20} /> },
-    { num: "05", title: "Professional Reporting", desc: "Drafting admissible evidence logs.", icon: <FileText size={20} /> },
-    { num: "06", title: "Case Closure", desc: "Secure handover and data destruction.", icon: <Lock size={20} /> },
+    { num: "05", title: "Professional Reporting", desc: "Documented findings, source references and limitations.", icon: <FileText size={20} /> },
+    { num: "06", title: "Case Closure", desc: "Agreed handover, retention and disposal procedures.", icon: <Lock size={20} /> },
   ];
 
   return (

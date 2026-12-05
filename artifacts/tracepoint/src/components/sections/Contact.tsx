@@ -1,14 +1,17 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { services } from "@/data/servicesData";
 import { MapPin, Mail, Clock, CheckCircle2 } from "lucide-react";
 
 export default function Contact() {
+  const requestedService = services.find(s => s.id === new URLSearchParams(window.location.search).get("service"));
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const form = e.currentTarget;
     const formData = new FormData(form);
 
@@ -19,6 +22,7 @@ export default function Contact() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
           fullName: formData.get("fullName"),
           company: formData.get("company"),
@@ -43,9 +47,9 @@ export default function Contact() {
       setSubmitted(true);
     } catch (submissionError) {
       setError(
-        submissionError instanceof Error
+        submissionError instanceof Error && submissionError.name !== "TimeoutError" && submissionError.name !== "AbortError" && submissionError.name !== "TypeError"
           ? submissionError.message
-          : "We could not send your request. Please try again or contact us by email.",
+          : "We could not confirm submission. Please check your connection and try again.",
       );
     } finally {
       setIsSubmitting(false);
@@ -62,7 +66,7 @@ export default function Contact() {
           <div className="grid grid-cols-1 md:grid-cols-5">
             
             {/* Contact Info */}
-            <div className="md:col-span-2 bg-black/40 p-10 flex flex-col justify-between">
+            <div className="md:col-span-2 bg-black/40 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
               <div>
                 <h3 className="text-2xl font-serif font-bold text-foreground mb-2">Request a Consultation</h3>
                 <p className="text-sm text-muted-foreground mb-8">Share only a brief, non-sensitive summary. We will agree a suitable channel before requesting any confidential evidence.</p>
@@ -92,9 +96,9 @@ export default function Contact() {
             </div>
 
             {/* Form */}
-            <div className="md:col-span-3 p-10">
+            <div className="md:col-span-3 p-5 sm:p-8 lg:p-10">
               {submitted ? (
-                <motion.div 
+                <motion.div role="status"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="h-full flex flex-col items-center justify-center text-center space-y-4"
@@ -106,34 +110,36 @@ export default function Contact() {
                   <p className="text-muted-foreground max-w-sm">
                     Your enquiry has been received. We will review the information and respond using the contact details you provided.
                   </p>
+                  <button type="button" onClick={()=>setSubmitted(false)} className="text-primary underline">Send another enquiry</button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-6">
+                  {requestedService && <p className="text-sm text-primary font-semibold">Enquiry about: {requestedService.title}</p>}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-foreground/80">Full Name *</label>
-                        <input required name="fullName" type="text" autoComplete="name" maxLength={120} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors" />
+                      <label htmlFor="fullName" className="text-sm font-medium text-foreground/80">Full Name *</label>
+                        <input required id="fullName" name="fullName" type="text" autoComplete="name" maxLength={120} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors" />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-foreground/80">Company / Firm</label>
-                        <input name="company" type="text" autoComplete="organization" maxLength={160} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors" />
+                      <label htmlFor="company" className="text-sm font-medium text-foreground/80">Company / Firm</label>
+                        <input id="company" name="company" type="text" autoComplete="organization" maxLength={160} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-foreground/80">Email Address *</label>
-                        <input required name="email" type="email" autoComplete="email" maxLength={254} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors" />
+                      <label htmlFor="email" className="text-sm font-medium text-foreground/80">Email Address *</label>
+                        <input required id="email" name="email" type="email" autoComplete="email" maxLength={254} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors" />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-foreground/80">Phone Number *</label>
-                        <input required name="phone" type="tel" autoComplete="tel" maxLength={40} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors" />
+                      <label htmlFor="phone" className="text-sm font-medium text-foreground/80">Phone Number *</label>
+                        <input required id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors" />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground/80">Investigation Type</label>
-                    <select name="investigationType" className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors appearance-none">
+                    <label htmlFor="investigationType" className="text-sm font-medium text-foreground/80">Investigation Type</label>
+                    <select defaultValue={requestedService ? (requestedService.category === "Corporate" ? "corporate" : requestedService.category === "Private" ? "private" : "cyber") : ""} id="investigationType" name="investigationType" className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors appearance-none">
                       <option value="" className="bg-card text-muted-foreground">Select area of concern...</option>
                       <option value="corporate" className="bg-card">Corporate Due Diligence / Fraud</option>
                       <option value="cyber" className="bg-card">Cyber Investigation / Forensics</option>
@@ -144,8 +150,8 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground/80">Brief enquiry (avoid sensitive evidence)</label>
-                    <textarea name="message" rows={4} maxLength={5000} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Briefly describe your requirements. Do not include passwords, OTPs, financial account details or confidential files."></textarea>
+                    <label htmlFor="message" className="text-sm font-medium text-foreground/80">Brief enquiry (avoid sensitive evidence)</label>
+                    <textarea defaultValue={requestedService ? "Service enquiry: " + requestedService.title + "\n" : ""} id="message" name="message" rows={4} maxLength={5000} className="w-full bg-background/50 border border-border rounded px-4 py-2.5 text-foreground focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Briefly describe your requirements. Do not include passwords, OTPs, financial account details or confidential files."></textarea>
                   </div>
 
                   <div className="hidden" aria-hidden="true">
@@ -153,7 +159,7 @@ export default function Contact() {
                     <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                   </div>
 
-                  <p className="text-xs text-muted-foreground">We use the contact details and enquiry you submit to review and respond to your request. Please do not send sensitive evidence in this form. For recent financial fraud, contact your bank and 1930 first.</p>
+                  <p className="text-xs text-muted-foreground">We use the contact details and enquiry you submit to review and respond to your request. Please do not send sensitive evidence in this form. For recent financial fraud, contact your bank and 1930 first. <a href="/privacy" className="text-primary underline">Enquiry privacy notice</a>.</p>
                   {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
                   <div className="flex flex-col sm:flex-row gap-4 pt-4">

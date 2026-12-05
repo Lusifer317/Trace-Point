@@ -8,25 +8,25 @@ const highlights = [
     icon: <Building2 size={22} />,
     title: "BusinessVerify",
     desc: "Source-backed company and vendor verification for informed business decisions.",
-    href: "/services",
+    href: "/services?service=businessverify",
   },
   {
     icon: <Search size={22} />,
     title: "ScamCheck",
     desc: "Analyst-reviewed risk assessment of suspicious websites, investment platforms and job offers.",
-    href: "/services",
+    href: "/services?service=scamcheck",
   },
   {
     icon: <Wallet size={22} />,
     title: "Cyber Fraud Assistance",
     desc: "Evidence organization, incident timelines and guidance for official reporting. No recovery guarantees.",
-    href: "/services",
+    href: "/services?service=fraud",
   },
   {
     icon: <ShieldCheck size={22} />,
     title: "TracePoint Watch",
     desc: "Discuss scoped brand impersonation, domain exposure and external digital risk monitoring.",
-    href: "/services",
+    href: "/services?service=watch",
   },
 ];
 
