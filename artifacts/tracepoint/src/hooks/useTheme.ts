@@ -3,7 +3,7 @@ type Theme = "light" | "dark";
 export function useTheme() {
   const [theme,setTheme] = useState<Theme>(() => {
     try { const saved = localStorage.getItem("tracepoint-theme"); if(saved === "light" || saved === "dark") return saved; } catch {}
-    return "dark";
+    return "light";
   });
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");

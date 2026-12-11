@@ -10,7 +10,7 @@ const IndustriesPage = lazy(() => import("./pages/IndustriesPage"));
 const ProcessPage = lazy(() => import("./pages/ProcessPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const NotFound = lazy(() => import("./pages/not-found"));
-const titles: Record<string,string> = {"/":"Cyber Investigations & Corporate Intelligence India","/services":"Investigation & Intelligence Services","/cybersecurity":"VAPT & Corporate Cybersecurity Services India","/case-studies":"Illustrative Investigation Scenarios","/industries":"Industries","/process":"Investigation Process","/privacy":"Enquiry Privacy Notice"};
+const titles: Record<string,string> = {"/":"Cybersecurity, Investigations & Corporate Intelligence India","/services":"Investigation & Intelligence Services","/cybersecurity":"VAPT & Corporate Cybersecurity Services India","/case-studies":"Illustrative Investigation Scenarios","/industries":"Industries","/process":"Investigation Process","/privacy":"Enquiry Privacy Notice"};
 function RouteEffects() {
   const [location] = useLocation();
   useEffect(() => {

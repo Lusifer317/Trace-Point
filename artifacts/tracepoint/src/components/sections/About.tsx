@@ -13,7 +13,7 @@ export default function About() {
           <p className="text-sm font-medium text-primary uppercase tracking-widest">About TracePoint</p>
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground">Technology-led intelligence. Clear, actionable findings.</h2>
           <div className="w-16 h-0.5 bg-primary" />
-          <p className="text-muted-foreground leading-relaxed">TracePoint Intelligence is a newly established, founder-led initiative based in Hyderabad, focused on cybersecurity, digital evidence analysis and corporate risk research.</p>
+          <p className="text-muted-foreground leading-relaxed">TracePoint Intelligence is an independent, founder-led practice based in Hyderabad, focused on cybersecurity, digital evidence analysis and corporate risk research.</p>
           <p className="text-muted-foreground leading-relaxed">Our aim is to make professional intelligence services accessible to Indian businesses, individuals and legal professionals through defined engagements, transparent reporting and realistic expectations.</p>
           <a href="/#contact" className="inline-flex text-primary font-semibold hover:underline">Discuss your requirements →</a>
         </div>

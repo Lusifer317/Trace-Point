@@ -86,7 +86,7 @@ const offerings = [
 export default function CybersecurityPage() {
   return (
     <div className="pt-20">
-      <section className="bg-background border-b border-border py-16 md:py-24">
+      <section className="tp-cyber-hero dark bg-background border-b border-border py-16 md:py-24">
         <div className="container mx-auto px-6 md:px-12">
           <div className="max-w-4xl">
             <p className="text-sm font-medium text-primary uppercase tracking-widest mb-4">TracePoint Intelligence · Corporate Cybersecurity</p>
@@ -106,8 +106,8 @@ export default function CybersecurityPage() {
         <div className="container mx-auto px-6 md:px-12">
           <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4">Corporate cybersecurity solutions</h2>
           <p className="text-muted-foreground mb-10 max-w-3xl">Choose a defined assessment, implementation project or recurring security engagement. Every engagement is scoped and quoted individually.</p>
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
-            {offerings.map(s=><article key={s.id} id={s.id} className="bg-card border border-border rounded-lg p-6 flex flex-col gap-4">
+          <div className="tp-offering-grid grid md:grid-cols-2 xl:grid-cols-3 gap-0">
+            {offerings.map(s=><article key={s.id} id={s.id} className="tp-offering bg-card border border-border p-6 md:p-8 flex flex-col gap-4">
               <span className="text-xs font-medium text-primary uppercase tracking-wider">{s.model}</span>
               <h3 className="text-xl font-serif font-bold">{s.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>

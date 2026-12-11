@@ -3,7 +3,7 @@ import { Shield, Mail, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-background border-t border-white/5 pt-16 pb-8">
+    <footer className="tp-footer dark bg-background border-t border-white/5 pt-16 pb-8">
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Col */}
@@ -12,7 +12,7 @@ export default function Footer() {
               Trace<span className="text-primary">Point</span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
-              Cyber investigations, corporate intelligence and digital risk research for individuals and organizations in India.
+              Independent cybersecurity, digital investigations and corporate intelligence for individuals and organizations in India.
             </p>
             <div className="flex items-center gap-3 pt-2 text-muted-foreground">
               <Shield size={18} className="text-primary" />

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 760" fill="none">
+<title>TracePoint abstract intelligence field</title>
+<defs>
+  <linearGradient id="gold" x1="0" y1="760" x2="880" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#554013"/><stop offset=".46" stop-color="#d3a541"/><stop offset=".73" stop-color="#f4d88a"/><stop offset="1" stop-color="#936c28"/></linearGradient>
+  <linearGradient id="f" x1="0" y1="0" x2="850" y2="760" gradientUnits="userSpaceOnUse"><stop stop-color="#0e1b2c"/><stop offset="1" stop-color="#07111c"/></linearGradient>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#8b9eb1" stroke-opacity=".12" stroke-width=".8"/></pattern>
+  <clipPath id="clip"><path d="M0 0H880V760H0Z"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<path fill="url(#f)" d="M0 0H880V760H0Z"/><path fill="url(#grid)" d="M0 0H880V760H0Z"/>
+<path d="M0 644L644 0M146 760L880 26M370 760L880 250" stroke="#d3a541" stroke-opacity=".16" stroke-width="1"/>
+<g transform="translate(440 380) rotate(-28)">
+<ellipse rx="120" ry="45" stroke="url(#gold)" stroke-width="2.2" opacity="0.22" transform="rotate(0)"/>
+<ellipse rx="133" ry="56" stroke="url(#gold)" stroke-width="1" opacity="0.30" transform="rotate(2.3)"/>
+<ellipse rx="146" ry="67" stroke="url(#gold)" stroke-width="1" opacity="0.38" transform="rotate(4.6)"/>
+<ellipse rx="159" ry="78" stroke="url(#gold)" stroke-width="1" opacity="0.46" transform="rotate(6.8999999999999995)"/>
+<ellipse rx="172" ry="89" stroke="url(#gold)" stroke-width="1" opacity="0.54" transform="rotate(9.2)"/>
+<ellipse rx="185" ry="100" stroke="url(#gold)" stroke-width="1" opacity="0.62" transform="rotate(11.5)"/>
+<ellipse rx="198" ry="111" stroke="url(#gold)" stroke-width="1" opacity="0.70" transform="rotate(13.799999999999999)"/>
+<ellipse rx="211" ry="122" stroke="url(#gold)" stroke-width="2.2" opacity="0.78" transform="rotate(16.099999999999998)"/>
+<ellipse rx="224" ry="133" stroke="url(#gold)" stroke-width="1" opacity="0.22" transform="rotate(18.4)"/>
+<ellipse rx="237" ry="144" stroke="url(#gold)" stroke-width="1" opacity="0.30" transform="rotate(20.7)"/>
+<ellipse rx="250" ry="155" stroke="url(#gold)" stroke-width="1" opacity="0.38" transform="rotate(23)"/>
+<ellipse rx="263" ry="166" stroke="url(#gold)" stroke-width="1" opacity="0.46" transform="rotate(25.299999999999997)"/>
+<ellipse rx="276" ry="177" stroke="url(#gold)" stroke-width="1" opacity="0.54" transform="rotate(27.599999999999998)"/>
+<ellipse rx="289" ry="188" stroke="url(#gold)" stroke-width="1" opacity="0.62" transform="rotate(29.9)"/>
+<ellipse rx="302" ry="199" stroke="url(#gold)" stroke-width="2.2" opacity="0.70" transform="rotate(32.199999999999996)"/>
+<ellipse rx="315" ry="210" stroke="url(#gold)" stroke-width="1" opacity="0.78" transform="rotate(34.5)"/>
+<ellipse rx="328" ry="221" stroke="url(#gold)" stroke-width="1" opacity="0.22" transform="rotate(36.8)"/>
+<ellipse rx="341" ry="232" stroke="url(#gold)" stroke-width="1" opacity="0.30" transform="rotate(39.099999999999994)"/>
+<ellipse rx="354" ry="243" stroke="url(#gold)" stroke-width="1" opacity="0.38" transform="rotate(41.4)"/>
+<ellipse rx="367" ry="254" stroke="url(#gold)" stroke-width="1" opacity="0.46" transform="rotate(43.699999999999996)"/>
+<ellipse rx="380" ry="265" stroke="url(#gold)" stroke-width="1" opacity="0.54" transform="rotate(46)"/>
+<ellipse rx="393" ry="276" stroke="url(#gold)" stroke-width="2.2" opacity="0.62" transform="rotate(48.3)"/>
+<ellipse rx="406" ry="287" stroke="url(#gold)" stroke-width="1" opacity="0.70" transform="rotate(50.599999999999994)"/>
+<ellipse rx="419" ry="298" stroke="url(#gold)" stroke-width="1" opacity="0.78" transform="rotate(52.9)"/>
+<ellipse rx="432" ry="309" stroke="url(#gold)" stroke-width="1" opacity="0.22" transform="rotate(55.199999999999996)"/>
+<ellipse rx="445" ry="320" stroke="url(#gold)" stroke-width="1" opacity="0.30" transform="rotate(57.49999999999999)"/>
+<ellipse rx="458" ry="331" stroke="url(#gold)" stroke-width="1" opacity="0.38" transform="rotate(59.8)"/>
+<ellipse rx="471" ry="342" stroke="url(#gold)" stroke-width="1" opacity="0.46" transform="rotate(62.099999999999994)"/>
+<ellipse rx="484" ry="353" stroke="url(#gold)" stroke-width="2.2" opacity="0.54" transform="rotate(64.39999999999999)"/>
+<ellipse rx="497" ry="364" stroke="url(#gold)" stroke-width="1" opacity="0.62" transform="rotate(66.69999999999999)"/>
+<ellipse rx="510" ry="375" stroke="url(#gold)" stroke-width="1" opacity="0.70" transform="rotate(69)"/>
+<ellipse rx="523" ry="386" stroke="url(#gold)" stroke-width="1" opacity="0.78" transform="rotate(71.3)"/>
+<ellipse rx="536" ry="397" stroke="url(#gold)" stroke-width="1" opacity="0.22" transform="rotate(73.6)"/>
+<ellipse rx="549" ry="408" stroke="url(#gold)" stroke-width="1" opacity="0.30" transform="rotate(75.89999999999999)"/>
+</g>
+<g transform="translate(440 380)">
+<path d="M-104 -104H-42M-104 -104V-42M104 -104H42M104 -104V-42M104 104H42M104 104V42M-104 104H-42M-104 104V42" stroke="#eed18a" stroke-width="2.5"/>
+<path d="M0 -67L67 0 0 67 -67 0Z" fill="#101c28" stroke="#dcb45b" stroke-width="2"/><path d="M-31 0H31M0 -31V31" stroke="#f7da8c" stroke-width="3"/>
+<circle r="7" fill="#f7da8c"/>
+</g>
+<g stroke="#b8c3cb" stroke-opacity=".55"><path d="M48 65H138M48 65V116M832 65H742M832 65V116M48 695H138M48 695V644M832 695H742M832 695V644"/><path d="M140 220H220L310 310M740 540H660L575 455"/></g>
+<g fill="#f0c870"><circle cx="140" cy="220" r="4"/><circle cx="740" cy="540" r="4"/><circle cx="310" cy="310" r="3"/><circle cx="575" cy="455" r="3"/></g>
+</g></svg>

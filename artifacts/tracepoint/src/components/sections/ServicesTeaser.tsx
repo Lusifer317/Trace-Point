@@ -1,79 +1,15 @@
-import React from "react";
-import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { Building2, ShieldCheck, Wallet, Search, ArrowRight } from "lucide-react";
-
-const highlights = [
-  {
-    icon: <Building2 size={22} />,
-    title: "BusinessVerify",
-    desc: "Source-backed company and vendor verification for informed business decisions.",
-    href: "/services?service=businessverify",
-  },
-  {
-    icon: <Search size={22} />,
-    title: "ScamCheck",
-    desc: "Analyst-reviewed risk assessment of suspicious websites, investment platforms and job offers.",
-    href: "/services?service=scamcheck",
-  },
-  {
-    icon: <Wallet size={22} />,
-    title: "Cyber Fraud Assistance",
-    desc: "Evidence organization, incident timelines and guidance for official reporting. No recovery guarantees.",
-    href: "/services?service=fraud",
-  },
-  {
-    icon: <ShieldCheck size={22} />,
-    title: "TracePoint Watch",
-    desc: "Discuss scoped brand impersonation, domain exposure and external digital risk monitoring.",
-    href: "/services?service=watch",
-  },
+import { ArrowRight } from "lucide-react";
+const divisions = [
+  {n:"01",name:"Enterprise cybersecurity",description:"Assess applications, APIs and cloud infrastructure. Build and maintain security controls with scoped technical expertise.",links:[["Web & API VAPT","/cybersecurity#vapt-web"],["Cloud security","/cybersecurity#cloud-security"],["Managed security","/cybersecurity#managed-security"]],href:"/cybersecurity"},
+  {n:"02",name:"Digital investigations",description:"Organize digital evidence, understand suspicious activity and prepare clear findings for official reporting or legal review.",links:[["Cyber fraud assistance","/services?service=fraud"],["Digital evidence & forensics","/services?service=forensics"],["ScamCheck","/services?service=scamcheck"]],href:"/#cyber-fraud-help"},
+  {n:"03",name:"Corporate intelligence",description:"Make better business decisions with independent verification, public-source research and defined external digital risk monitoring.",links:[["BusinessVerify","/services?service=businessverify"],["TracePoint Watch","/services?service=watch"],["Legal team support","/services?service=legal"]],href:"/services"}
 ];
-
 export default function ServicesTeaser() {
-  return (
-    <section id="services" className="py-20 bg-secondary border-y border-border">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-2">
-              Intelligence services for your next decision
-            </h2>
-            <p className="text-muted-foreground">
-              Choose a service to discuss a clear scope, timeline and fee before work begins.
-            </p>
-          </div>
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
-          >
-            See all services <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {highlights.map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.07 }}
-            >
-              <Link
-                href={item.href}
-                className="block h-full bg-card border border-border rounded-lg p-6 hover:border-foreground/20 transition-colors group"
-              >
-                <div className="w-10 h-10 rounded bg-background text-muted-foreground group-hover:text-foreground flex items-center justify-center mb-5 transition-colors">
-                  {item.icon}
-                </div>
-                <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="services" className="tp-section bg-background">
+    <div className="container mx-auto px-6 md:px-12">
+      <div className="tp-editorial-head"><div><p className="tp-kicker">Our capabilities</p><h2>One partner.<br/>Three disciplines.</h2></div><p>From preventing security incidents to understanding what happened, TracePoint brings technical analysis and evidence-led research together.</p></div>
+      <div className="tp-division-grid">{divisions.map(d=><article className="tp-division" key={d.n}><span className="tp-division-index">{d.n} /</span><h3>{d.name}</h3><p>{d.description}</p><div className="tp-division-links">{d.links.map(([name,href])=><a key={href} href={href}>{name}<ArrowRight size={15}/></a>)}</div><a href={d.href} className="tp-text-link">Explore {d.n==="01"?"cybersecurity":d.n==="02"?"investigations":"intelligence"} <ArrowRight size={17}/></a></article>)}</div>
+      <div className="tp-section-end"><a href="/services" className="tp-text-link">View the complete service catalogue <ArrowRight size={17}/></a></div>
+    </div>
+  </section>;
 }
