@@ -6,6 +6,7 @@ import { useTheme } from "@/hooks/useTheme";
 const navLinks = [
   { name: "Cyber Fraud Help", href: "/#cyber-fraud-help", highlight: true },
   { name: "Services", href: "/services" },
+  { name: "Cybersecurity", href: "/cybersecurity" },
   { name: "Examples", href: "/case-studies" },
   { name: "Process", href: "/process" },
   { name: "About", href: "/#about" },
@@ -57,7 +58,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden xl:flex items-center gap-5">
           {navLinks.map((link) =>
             link.href.startsWith("/#") ? (
               <a
@@ -110,7 +111,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <div className="flex lg:hidden items-center gap-4">
+        <div className="flex xl:hidden items-center gap-4">
           <button
             onClick={toggleTheme}
             className="text-foreground/60 hover:text-foreground transition-colors p-2"
@@ -132,7 +133,7 @@ export default function Navbar() {
 
       {/* Mobile Nav */}
       {mobileMenuOpen && (
-        <div id="mobile-navigation" className="lg:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6 shadow-xl flex flex-col gap-2 max-h-[80dvh] overflow-y-auto">
+        <div id="mobile-navigation" className="xl:hidden absolute top-full left-0 right-0 bg-card border-b border-border p-6 shadow-xl flex flex-col gap-2 max-h-[80dvh] overflow-y-auto">
           {navLinks.map((link) => (
             <a
               key={link.name}
