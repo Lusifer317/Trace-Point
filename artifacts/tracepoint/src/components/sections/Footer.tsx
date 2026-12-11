@@ -25,6 +25,7 @@ export default function Footer() {
             <h4 className="font-serif font-semibold text-foreground tracking-wide uppercase text-sm">Services</h4>
             <ul className="space-y-2">
               <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Corporate Intelligence</a></li>
+              <li><a href="/cybersecurity" className="text-muted-foreground hover:text-primary text-sm transition-colors">VAPT &amp; Corporate Cybersecurity</a></li>
               <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Due Diligence</a></li>
               <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Cyber Forensics</a></li>
               <li><a href="/services" className="text-muted-foreground hover:text-primary text-sm transition-colors">Authorized verification</a></li>
